@@ -73,7 +73,7 @@ $ git clone https://github.com/digitallyhappy/BackStrap.git custom-backstrap
 # go into app's directory
 $ cd custom-backstrap
 
-# install app's dependencies
+# install app's dependencies (make sure you are using node v15 - eg. nvm use 15)
 $ npm install
 
 # serve with hot reload at localhost:3000.
