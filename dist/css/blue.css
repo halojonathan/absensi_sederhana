@@ -17298,7 +17298,7 @@ select.form-control:focus::-ms-value, .dataTables_wrapper .dataTables_length sel
 }
 
 table.table-hover tbody tr:hover {
-  background-color: rgba(124, 105, 239, 0.1);
+  background-color: rgba(105, 171, 239, 0.12);
 }
 
 /*  TAGS  */
