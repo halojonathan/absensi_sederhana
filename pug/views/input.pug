@@ -1,0 +1,61 @@
+extends /default.pug
+
+block scripts
+  script(src='js/absensi.js')
+
+block view
+  .animated.fadeIn
+    .row.justify-content-center
+      .col-md-8
+        .card.border-success.shadow-sm
+          .card-header.bg-success.text-white.d-flex.justify-content-between.align-items-center
+            h5.m-0
+              i.la.la-pencil.mr-2
+              | Input Data Absensi Karyawan
+            a.btn.btn-sm.btn-light.text-success.font-weight-bold(href="index.html")
+              i.la.la-list.mr-1
+              | Lihat Daftar
+          .card-body
+            form#input-absensi-form
+              .form-group
+                label(for="input-nama").font-weight-bold Nama Karyawan <span class="text-danger">*</span>
+                input#input-nama.form-control(type="text", placeholder="Masukkan nama lengkap karyawan...", required)
+                small.form-text.text-muted Tulis nama lengkap sesuai KTP.
+
+              .form-group
+                label(for="input-alamat").font-weight-bold Alamat Lengkap <span class="text-danger">*</span>
+                textarea#input-alamat.form-control(rows="3", placeholder="Masukkan alamat lengkap tempat tinggal...", required)
+
+              .form-group
+                label.d-block.font-weight-bold Jenis Kelamin <span class="text-danger">*</span>
+                .form-check.form-check-inline.mr-3
+                  input#input-jk-l.form-check-input(type="radio", name="input-jenis_kelamin", value="Laki-laki", checked, required)
+                  label.form-check-label(for="input-jk-l") Laki-laki
+                .form-check.form-check-inline
+                  input#input-jk-p.form-check-input(type="radio", name="input-jenis_kelamin", value="Perempuan", required)
+                  label.form-check-label(for="input-jk-p") Perempuan
+
+              .row
+                .col-md-6
+                  .form-group
+                    label(for="input-tanggal").font-weight-bold Tanggal Absen <span class="text-danger">*</span>
+                    input#input-tanggal.form-control(type="date", required)
+                .col-md-6
+                  .form-group
+                    label(for="input-jam_masuk").font-weight-bold Jam Masuk <span class="text-danger">*</span>
+                    input#input-jam_masuk.form-control(type="time", required)
+
+              .form-group
+                label(for="input-jam_keluar").font-weight-bold Jam Keluar
+                input#input-jam_keluar.form-control(type="time")
+                small.form-text.text-muted Boleh dikosongkan terlebih dahulu jika karyawan baru melakukan check-in masuk.
+
+              hr
+              
+              .d-flex.justify-content-between
+                a.btn.btn-secondary(href="index.html")
+                  i.fa.fa-arrow-left.mr-1
+                  | Kembali
+                button.btn.btn-success(type="submit")
+                  i.fa.fa-save.mr-1
+                  | Simpan Absensi
